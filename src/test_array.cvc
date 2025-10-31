@@ -1,0 +1,137 @@
+#include "civic.h"
+
+extern void printIntVec(int[n] vec);
+extern void printFloatVec(float[n] vec);
+extern void printIntMat(int[m,n] mat);
+extern void printFloatMat(float[m,n] mat);
+extern void scanIntVec(int[n] vec);
+extern void scanFloatVec(float[n] vec);
+extern void scanIntMat(int[m,n] mat);
+extern void scanFloatMat(float[m,n] mat);
+extern void matMul(float[m,n] a, float[o,p] b, float[q,l] c);
+
+export int main() {
+    // ---- declare everything up-front (sizes first) ----
+    int[5]      vI;
+    float[4]    vF;
+
+    int[2,3]    mI;
+    float[2,2]  mF;
+
+    float[2,3]  A;
+    float[3,2]  B;
+    float[2,2]  C;   // result
+
+    float[2,2]  I2;
+    float[2,2]  X;
+    float[2,2]  R1;
+    float[2,2]  R2;
+
+    float[2,3]  Z23;
+    float[3,2]  Z32;
+    float[2,2]  RZ1;
+    float[2,2]  RZ2;
+
+    float[2,2]  Keep;
+    float[2,2]  Before;
+    float[2,2]  After;
+
+    // ---- element-wise assignments (no inline init) ----
+
+    // vI = [1,2,3,4,5]
+    vI[0] = 1; vI[1] = 2; vI[2] = 3; vI[3] = 4; vI[4] = 5;
+
+    // vF = [1.5, -2.0, 0.0, 7.25]
+    vF[0] = 1.5; vF[1] = -2.0; vF[2] = 0.0; vF[3] = 7.25;
+
+    // mI =
+    // 1 2 3
+    // 4 5 6
+    mI[0,0] = 1; mI[0,1] = 2; mI[0,2] = 3;
+    mI[1,0] = 4; mI[1,1] = 5; mI[1,2] = 6;
+
+    // mF =
+    // 3.5 -1
+    // 0    2
+    mF[0,0] = 3.5; mF[0,1] = -1.0;
+    mF[1,0] = 0.0; mF[1,1] =  2.0;
+
+    // A (2x3)
+    A[0,0] = 1.0; A[0,1] = 2.0; A[0,2] = 3.0;
+    A[1,0] = 4.0; A[1,1] = 5.0; A[1,2] = 6.0;
+
+    // B (3x2)
+    B[0,0] =  7.0; B[0,1] =  8.0;
+    B[1,0] =  9.0; B[1,1] = 10.0;
+    B[2,0] = 11.0; B[2,1] = 12.0;
+
+    // I2 (2x2 identity)
+    I2[0,0] = 1.0; I2[0,1] = 0.0;
+    I2[1,0] = 0.0; I2[1,1] = 1.0;
+
+    // X (2x2)
+    X[0,0] =  5.0; X[0,1] = -3.0;
+    X[1,0] =  2.5; X[1,1] =  4.0;
+
+    // Z23 (2x3 zeros)
+    Z23[0,0] = 0.0; Z23[0,1] = 0.0; Z23[0,2] = 0.0;
+    Z23[1,0] = 0.0; Z23[1,1] = 0.0; Z23[1,2] = 0.0;
+
+    // Z32 (3x2 zeros)
+    Z32[0,0] = 0.0; Z32[0,1] = 0.0;
+    Z32[1,0] = 0.0; Z32[1,1] = 0.0;
+    Z32[2,0] = 0.0; Z32[2,1] = 0.0;
+
+    // Keep (for mismatch test) = all -1
+    Keep[0,0] = -1.0; Keep[0,1] = -1.0;
+    Keep[1,0] = -1.0; Keep[1,1] = -1.0;
+    // Before = Keep
+    Before[0,0] = Keep[0,0]; Before[0,1] = Keep[0,1];
+    Before[1,0] = Keep[1,0]; Before[1,1] = Keep[1,1];
+    // After = Keep
+    After[0,0] = Keep[0,0];  After[0,1] = Keep[0,1];
+    After[1,0] = Keep[1,0];  After[1,1] = Keep[1,1];
+
+    // ---- run tests ----
+
+    // 1) Vector & matrix prints
+    printIntVec(vI);          // 1 2 3 4 5
+    printFloatVec(vF);        // 1.5 -2 0 7.25
+    printIntMat(mI);          // rows: 1 2 3 / 4 5 6
+    printFloatMat(mF);        // rows: 3.5 -1 / 0 2
+    printNewlines(1);
+
+    // 2) matMul regular (A 2x3) * (B 3x2) => C (2x2)
+    matMul(A, B, C);
+    printFloatMat(C);         // expect: 58 64 / 139 154
+    printNewlines(1);
+
+    // 3) matMul identity
+    matMul(I2, X, R1);        // I*X = X
+    matMul(X, I2, R2);        // X*I = X
+    printFloatMat(R1);        // expect X
+    printFloatMat(R2);        // expect X
+    printNewlines(1);
+
+    // 4) Zero matrices
+    matMul(Z23, B, RZ1);      // 0 * B = 0
+    matMul(A, Z32, RZ2);      // A * 0 = 0
+    printFloatMat(RZ1);       // all zeros
+    printFloatMat(RZ2);       // all zeros
+    printNewlines(1);
+
+    // 5) Shape mismatch (A 2x3) * (X 2x2) -> After should remain -1s
+    matMul(A, X, After);      // n != o -> implementation returns early
+    printFloatMat(Before);    // -1 -1 / -1 -1
+    printFloatMat(After);     // should still be -1 -1 / -1 -1
+    printNewlines(1);
+
+    // (Optional) scanning section — uncomment to try interactive scans
+    // int[4] sI; float[3] sF; int[2,2] sMI; float[2,3] sMF;
+    // scanIntVec(sI); scanFloatVec(sF); scanIntMat(sMI); scanFloatMat(sMF);
+    // printIntVec(sI); printFloatVec(sF); printIntMat(sMI); printFloatMat(sMF);
+    // printNewlines(1);
+
+
+    return 0;
+}

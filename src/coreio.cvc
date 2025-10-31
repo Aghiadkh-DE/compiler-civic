@@ -1,0 +1,43 @@
+#include "civic.h"
+
+extern int fib(int n);
+
+export void fibs(int n) {
+    int i = 0;
+    int f = 0;
+    while (i < n) {
+        f = fib(i);
+        printInt(f);
+        if (i + 1 < n) { printSpaces(1); }
+        i = i + 1;
+    }
+    printNewlines(1);
+}
+
+export void primes(int n) {
+    int count = 0;
+    int k = 2;
+
+    bool isprime_local(int x) {
+        int d = 3;
+        if (x <= 1) { return false; }
+        if (x <= 3) { return true; }
+        if ((x % 2) == 0) { return false; }
+
+        while (d <= x / d) {
+            if ((x % d) == 0) { return false; }
+            d = d + 2;
+        }
+        return true;
+    }
+
+    while (count < n) {
+        if (isprime_local(k)) {
+            printInt(k);
+            count = count + 1;
+            if (count < n) { printSpaces(1); }
+        }
+        k = k + 1;
+    }
+    printNewlines(1);
+}

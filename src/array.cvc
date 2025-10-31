@@ -1,0 +1,124 @@
+#include "civic.h"
+
+export void printIntVec(int[n] vec) {
+    int i = 0;
+    while (i < n) {
+        printInt(vec[i]);
+        if (i + 1 < n) { printSpaces(1); }
+        i = i + 1;
+    }
+    printNewlines(1);
+}
+
+export void printFloatVec(float[n] vec) {
+    int i = 0;
+    while (i < n) {
+        printFloat(vec[i]);
+        if (i + 1 < n) { printSpaces(1); }
+        i = i + 1;
+    }
+    printNewlines(1);
+}
+
+export void scanIntVec(int[n] vec) {
+    int i = 0;
+    int v = 0;
+    while (i < n) {
+        v = scanInt();
+        vec[i] = v;
+        i = i + 1;
+    }
+}
+
+export void scanFloatVec(float[n] vec) {
+    int i = 0;
+    float v = 0.0;
+    while (i < n) {
+        v = scanFloat();
+        vec[i] = v;
+        i = i + 1;
+    }
+}
+
+
+export void printIntMat(int[m,n] mat) {
+    int i = 0;
+    int j = 0;
+    while (i < m) {
+        j = 0;
+        while (j < n) {
+            printInt(mat[i,j]);
+            if (j + 1 < n) { printSpaces(1); }
+            j = j + 1;
+        }
+        printNewlines(1);
+        i = i + 1;
+    }
+}
+
+
+export void printFloatMat(float[m,n] mat) {
+    int i = 0;
+    int j = 0;
+    while (i < m) {
+        j = 0;
+        while (j < n) {
+            printFloat(mat[i,j]);
+            if (j + 1 < n) { printSpaces(1); }
+            j = j + 1;
+        }
+        printNewlines(1);
+        i = i + 1;
+    }
+}
+
+
+export void scanIntMat(int[m,n] mat) {
+    int i = 0;
+    int j = 0;
+    int v = 0;
+    while (i < m) {
+        j = 0;
+        while (j < n) {
+            v = scanInt();
+            mat[i,j] = v;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+}
+
+
+export void scanFloatMat(float[m,n] mat) {
+    int i = 0;
+    int j = 0;
+    float v = 0.0;
+    while (i < m) {
+        j = 0;
+        while (j < n) {
+            v = scanFloat();
+            mat[i,j] = v;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+}
+
+
+export void matMul(float[m,n] a, float[o,p] b, float[q,l] c) {
+    int i = 0;
+    int j = 0;
+
+    if (!(n == o && q == m && l == p)) {
+        return;
+    }
+
+    while (i < q) {
+        j = 0;
+        while (j < l) {
+            c[i,j] = 0.0;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+}

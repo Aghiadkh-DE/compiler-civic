@@ -1,0 +1,57 @@
+export int gcd(int a, int b) {
+    int t;
+    if (a < 0) { a = -a; }
+    if (b < 0) { b = -b; }
+
+    while (b != 0) {
+        t = a - (a / b) * b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+
+export int fac(int n) {
+    int r = 1;
+    int i = 2;
+    if (n < 0) { return 0; }
+
+    while (i <= n) {
+        r = r * i;
+        i = i + 1;
+    }
+    return r;
+}
+
+
+export int fib(int n) {
+    int a = 0;
+    int b = 1;
+    int c = 0;
+    int i = 2;
+    if (n <= 0) { return 0; }
+    if (n == 1) { return 1; }
+
+    while (i <= n) {
+        c = a + b;
+        a = b;
+        b = c;
+        i = i + 1;
+    }
+    return b;
+}
+
+
+export bool isprime(int n) {
+    int i = 3;
+    if (n <= 1) { return false; }
+    if (n <= 3) { return true; }
+    if ((n - (n / 2) * 2) == 0) { return false; }
+
+    while (i <= n / i) {
+        if ((n - (n / i) * i) == 0) { return false; }
+        i = i + 2;
+    }
+    return true;
+}
