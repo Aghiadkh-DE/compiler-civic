@@ -11,7 +11,6 @@ extern void scanFloatMat(float[m,n] mat);
 extern void matMul(float[m,n] a, float[o,p] b, float[q,l] c);
 
 export int main() {
-    // ---- declare everything up-front (sizes first) ----
     int[5]      vI;
     float[4]    vF;
 
@@ -20,7 +19,7 @@ export int main() {
 
     float[2,3]  A;
     float[3,2]  B;
-    float[2,2]  C;   // result
+    float[2,2]  C;
 
     float[2,2]  I2;
     float[2,2]  X;
@@ -35,8 +34,6 @@ export int main() {
     float[2,2]  Keep;
     float[2,2]  Before;
     float[2,2]  After;
-
-    // ---- element-wise assignments (no inline init) ----
 
     // vI = [1,2,3,4,5]
     vI[0] = 1; vI[1] = 2; vI[2] = 3; vI[3] = 4; vI[4] = 5;
@@ -94,44 +91,53 @@ export int main() {
 
     // ---- run tests ----
 
-    // 1) Vector & matrix prints
-    printIntVec(vI);          // 1 2 3 4 5
-    printFloatVec(vF);        // 1.5 -2 0 7.25
-    printIntMat(mI);          // rows: 1 2 3 / 4 5 6
-    printFloatMat(mF);        // rows: 3.5 -1 / 0 2
+    // 1) Vector and matrix prints
+    printIntVec(vI);
+    // 1 2 3 4 5
+    printFloatVec(vF);
+    // 1.5 -2 0 7.25
+    printIntMat(mI);
+    // rows: 1 2 3 / 4 5 6
+    printFloatMat(mF);
+    // rows: 3.5 -1 / 0 2
     printNewlines(1);
 
-    // 2) matMul regular (A 2x3) * (B 3x2) => C (2x2)
+    // 2) matMul
     matMul(A, B, C);
-    printFloatMat(C);         // expect: 58 64 / 139 154
+    printFloatMat(C);
+    // expect: 58 64 / 139 154
     printNewlines(1);
 
     // 3) matMul identity
-    matMul(I2, X, R1);        // I*X = X
-    matMul(X, I2, R2);        // X*I = X
-    printFloatMat(R1);        // expect X
-    printFloatMat(R2);        // expect X
+    matMul(I2, X, R1);
+    // I*X = X
+    matMul(X, I2, R2);
+    // X*I = X
+    printFloatMat(R1);
+    // expect X
+    printFloatMat(R2);
+    // expect X
     printNewlines(1);
 
     // 4) Zero matrices
-    matMul(Z23, B, RZ1);      // 0 * B = 0
-    matMul(A, Z32, RZ2);      // A * 0 = 0
-    printFloatMat(RZ1);       // all zeros
-    printFloatMat(RZ2);       // all zeros
+    matMul(Z23, B, RZ1);
+    // 0 * B = 0
+    matMul(A, Z32, RZ2);
+    // A * 0 = 0
+    printFloatMat(RZ1);
+    // all zeros
+    printFloatMat(RZ2);
+    // all zeros
     printNewlines(1);
 
     // 5) Shape mismatch (A 2x3) * (X 2x2) -> After should remain -1s
-    matMul(A, X, After);      // n != o -> implementation returns early
-    printFloatMat(Before);    // -1 -1 / -1 -1
-    printFloatMat(After);     // should still be -1 -1 / -1 -1
+    matMul(A, X, After);
+    // n != o -> implementation returns early
+    printFloatMat(Before);
+    // -1 -1 / -1 -1
+    printFloatMat(After);
+    // should still be -1 -1 / -1 -1
     printNewlines(1);
-
-    // (Optional) scanning section — uncomment to try interactive scans
-    // int[4] sI; float[3] sF; int[2,2] sMI; float[2,3] sMF;
-    // scanIntVec(sI); scanFloatVec(sF); scanIntMat(sMI); scanFloatMat(sMF);
-    // printIntVec(sI); printFloatVec(sF); printIntMat(sMI); printFloatMat(sMF);
-    // printNewlines(1);
-
 
     return 0;
 }
